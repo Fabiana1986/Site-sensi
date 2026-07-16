@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sensi PRO</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    overflow-x:hidden;
+    color:#fff;
+}
+
+/* Fundo animado */
+body::before{
+    content:"";
+    position:fixed;
+    width:250%;
+    height:250%;
+    left:-75%;
+    top:-75%;
+    background:
+    radial-gradient(circle,#0099ff33,#000 60%);
+    animation:giro 18s linear infinite;
+    z-index:-1;
+}
+
+@keyframes giro{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.container{
+    width:90%;
+    max-width:420px;
+    margin:60px auto;
+}
+
+.card{
+    background:#111;
+    border:2px solid #00aaff;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 0 30px #00aaff;
+    animation:entrada 1s;
+}
+
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    color:#00bfff;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    background:#000;
+    color:white;
+    border:2px solid #00aaff;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    background:#00aaff;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00aaff;
+}
+
+#resultado{
+    margin-top:20px;
+    background:#181818;
+    border-radius:15px;
+    padding:15px;
+    line-height:1.8;
+    animation:fade .4s;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.avaliacoes{
+    margin-top:35px;
+}
+
+.avaliacoes h2{
+    color:#00bfff;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.comentario{
+    background:#111;
+    border-left:4px solid #00aaff;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    animation:aparecer .8s;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateX(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.nome{
+    color:#00bfff;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.estrelas{
+    color:gold;
+    margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🎯 Gerador de Sensi PRO</h1>
+
+<input type="text" id="marca" placeholder="Digite a marca do celular">
+
+<button onclick="gerarSensi()">Gerar sensi</button>
+
+<div id="resultado">
+Digite a marca do celular e clique em <b>Gerar sensi</b>.
+</div>
+
+</div>
+
+<div class="avaliacoes">
+
+<h2>⭐ Avaliações dos usuários</h2>
+
+<div class="comentario">
+<div class="nome">Lucas</div>
+<div class="estrelas">★★★★★</div>
+Essa sensi ficou perfeita! Meu jogo melhorou bastante.
+</div>
+
+<div class="comentario">
+<div class="nome">Ana</div>
+<div class="estrelas">★★★★★</div>
+Gostei muito, caiu certinho no meu celular.
+</div>
+
+<div class="comentario">
+<div class="nome">Pedro</div>
+<div class="estrelas">★★★★★</div>
+Interface bonita e gera sensi rapidamente.
+</div>
+
+<div class="comentario">
+<div class="nome">Marcos</div>
+<div class="estrelas">★★★★★</div>
+Muito bom! A DPI sugerida também ajudou bastante.
+</div>
+
+<div class="comentario">
+<div class="nome">Julia</div>
+<div class="estrelas">★★★★★</div>
+Visual incrível e muito fácil de usar.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function aleatorio(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarSensi(){
+
+let marca=document.getElementById("marca").value.trim();
+
+if(marca==""){
+alert("Digite a marca do celular.");
+return;
+}
+
+let geral=aleatorio(80,200);
+let vermelho=aleatorio(80,200);
+let mira2=aleatorio(80,200);
+let mira4=aleatorio(80,200);
+let awm=aleatorio(20,150);
+let livre=aleatorio(80,200);
+let dpi=aleatorio(400,800);
+
+document.getElementById("resultado").innerHTML=`
+
+<h3 style="color:#00bfff;">📱 ${marca.toUpperCase()}</h3>
+
+🎯 Geral: <b>${geral}</b><br>
+🔴 Ponto Vermelho: <b>${vermelho}</b><br>
+🔭 Mira 2x: <b>${mira2}</b><br>
+🔎 Mira 4x: <b>${mira4}</b><br>
+🎯 AWM: <b>${awm}</b><br>
+👀 Olhadinha Livre: <b>${livre}</b><br><br>
+
+⚡ DPI Recomendada: <b>${dpi}</b>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
